@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en" class="transition-colors duration-500">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dark Mode Toggle</title>
+
+    <!-- Tailwind + Icon fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Tailwind custom config (kept once) -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563eb',
+                        secondary: '#64748b'
+                    },
+                    borderRadius: {
+                        button: '8px'
+                    }
+                }
+            }
+        };
+    </script>
+
+    <!-- Ensure theme is set before page shows -->
+    <script>
+        if (localStorage.theme === 'dark') {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+</head>
+<body class="bg-white dark:bg-gray-900 text-gray-800 dark:text-white transition-colors duration-500">
+    <nav class="fixed top-0 left-0 right-0 bg-white/90 backdrop-blur-md z-50 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="text-2xl font-bold text-gray-900">KARTHICK M</div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-primary transition-colors">Home</a>
+                    <a href="#about" class="text-gray-700 hover:text-primary transition-colors">About</a>
+                    <a href="#experience" class="text-gray-700 hover:text-primary transition-colors">Experience</a>
+                    <a href="#skills" class="text-gray-700 hover:text-primary transition-colors">Skills</a>
+                    <a href="#projects" class="text-gray-700 hover:text-primary transition-colors">Projects</a>
+                    <a href="#contact" class="text-gray-700 hover:text-primary transition-colors">Contact</a>
+                </div>
+
+
+                <button id="theme-toggle"
+                    class="w-10 h-10 flex items-center justify-center rounded-full border border-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                    title="Toggle Theme">
+                    <i class="ri-moon-line text-xl"></i>
+                    <i class="ri-sun-line text-xl hidden"></i>
+                </button>
+
+                <button class="md:hidden w-8 h-8 flex items-center justify-center" id="mobile-menu-btn">
+                    <i class="ri-menu-line text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+
+    </nav>
+    <div class="mobile-menu hidden md:hidden fixed top-16 left-0 right-0 bg-white border-b border-gray-100 z-40">
+        <div class="px-6 py-4 space-y-4">
+            <a href="#home" class="block text-gray-700 hover:text-primary transition-colors">Home</a>
+            <a href="#about" class="block text-gray-700 hover:text-primary transition-colors">About</a>
+            <a href="#experience" class="block text-gray-700 hover:text-primary transition-colors">Experience</a>
+            <a href="#skills" class="block text-gray-700 hover:text-primary transition-colors">Skills</a>
+            <a href="#projects" class="block text-gray-700 hover:text-primary transition-colors">Projects</a>
+            <a href="#contact" class="block text-gray-700 hover:text-primary transition-colors">Contact</a>
+        </div>
+    </div>
+    <section id="home" class="min-h-screen flex items-center hero-bg">
+        <div class="w-full max-w-7xl mx-auto px-6 py-20">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- LEFT: Text Block -->
+                <div class="text-left">
+                    <h1 class="text-5xl lg:text-7xl font-bold text-gray-900 mb-6">
+                        Hi, I'm <span class="text-primary">KARTHICK M</span>
+                    </h1>
+                    <div class="text-2xl lg:text-3xl text-gray-700 mb-8 typing-animation" id="typing-text">
+                        CNC Machine Operator & Engineer
+                    </div>
+                    <p class="text-lg text-gray-600 mb-10 max-w-2xl">
+                        Enthusiastic and self-motivated professional with expertise in CNC machine operations,
+                        mechanical engineering, and innovative project development. Passionate about precision
+                        manufacturing and cutting-edge technology solutions.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 mb-8">
+                        <!-- "View My Work" button scrolls to Experience section -->
+                        <a href="#experience"
+                            class="border-2 border-primary text-primary px-8 py-4 !rounded-button hover:bg-primary hover:text-white transition-colors whitespace-nowrap text-center">
+                            View My Work
+                        </a>
+
+                        <!-- "Download Resume" button downloads your resume.pdf file -->
+                        <a href="Karthick_resume.pdf" download
+                            class="border-2 border-primary text-primary px-8 py-4 !rounded-button hover:bg-primary hover:text-white transition-colors whitespace-nowrap text-center">
+                            Download Resume
+                        </a>
+                    </div>
+                    <div class="flex items-center space-x-6">
+                        <a href="https://linkedin.com"
+                            class="w-12 h-12 flex items-center justify-center bg-gray-100 hover:bg-primary hover:text-white transition-colors rounded-full">
+                            <i class="ri-linkedin-fill text-xl"></i>
+                        </a>
+                        <a href="https://github.com"
+                            class="w-12 h-12 flex items-center justify-center bg-gray-100 hover:bg-primary hover:text-white transition-colors rounded-full">
+                            <i class="ri-github-fill text-xl"></i>
+                        </a>
+                        <div class="flex items-center text-gray-600">
+                            <i class="ri-phone-line mr-2"></i>
+                            <span>6379641502</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- RIGHT: Profile Picture -->
+                <div class="flex justify-center lg:justify-end">
+                    <img src="kk.jpg" alt="Karthick M profile picture"
+                        class="w-64 h-70 object-cover rounded-2xl shadow-lg border-4 border-primary bg-gray-100" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 section-fade">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">About Me</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Passionate about precision engineering and innovative solutions
+                </p>
+            </div>
+            <div class="grid lg:grid-cols-2 gap-16 items-start">
+                <div class="section-fade">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6">Profile</h3>
+                    <p class="text-gray-700 mb-8 leading-relaxed">
+                        I am an enthusiastic, self-motivated, reliable, responsible and hard working person.
+                        I am a mature team worker and adaptable to all challenging situations. I am able to work
+                        well both in a team environment as well as using own initiative. I am able to work well
+                        under pressure and adhere to strict deadlines.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <i class="ri-mail-line w-6 h-6 flex items-center justify-center text-primary mr-4"></i>
+                            <span class="text-gray-700">dkkarthi51@gmail.com</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="ri-map-pin-line w-6 h-6 flex items-center justify-center text-primary mr-4"></i>
+                            <span class="text-gray-700">5/689, Indiranagar, Sathyamangalam</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="section-fade">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-8">Education</h3>
+                    <div class="space-y-8">
+                        <div class="border-l-4 border-primary pl-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="text-xl font-semibold text-gray-900">Bachelor of Engineering</h4>
+                                <span class="text-primary font-medium">2022-2026</span>
+                            </div>
+                            <p class="text-gray-600 mb-2">Bannari Amman Institute of Technology</p>
+                            <p class="text-gray-600 mb-2">Electronic and Communication Engineering</p>
+                            <p class="text-gray-500">CGPA: 7</p>
+                        </div>
+                        <div class="border-l-4 border-secondary pl-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="text-xl font-semibold text-gray-900">Diploma</h4>
+                                <span class="text-secondary font-medium">2019-2022</span>
+                            </div>
+                            <p class="text-gray-600 mb-2">Sakthi Polytechnic College</p>
+                            <p class="text-gray-600 mb-2">Mechanical Engineering</p>
+                            <p class="text-gray-500">Percentage: 88%</p>
+                        </div>
+                        <div class="border-l-4 border-gray-400 pl-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="text-xl font-semibold text-gray-900">SSLC</h4>
+                                <span class="text-gray-600 font-medium">2018-2019</span>
+                            </div>
+                            <p class="text-gray-600 mb-2">Govt Boys Hr Sec School</p>
+                            <p class="text-gray-500">Percentage: 66%</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="experience" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 section-fade">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Experience</h2>
+                <p class="text-xl text-gray-600">Professional journey and achievements</p>
+            </div>
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-2xl shadow-lg p-8 border border-gray-100 section-fade">
+                    <div class="flex items-start space-x-6">
+                        <div
+                            class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
+                            <i
+                                class="ri-settings-3-line w-8 h-8 flex items-center justify-center text-primary text-2xl"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <h3 class="text-2xl font-bold text-gray-900">CNC Machine Operator</h3>
+                                    <p class="text-lg text-primary font-medium">ZF Wind Power Coimbatore Pvt. Ltd</p>
+                                </div>
+                                <span class="text-gray-500 font-medium"></span>
+                            </div>
+                            <p class="text-gray-700 mb-4">
+                                A company specializing in wind power technologies with expertise in CNC machine
+                                operating experience.
+                            </p>
+                            <div class="flex items-center text-gray-600">
+                                <i
+                                    class="ri-check-line w-5 h-5 flex items-center justify-center text-green-500 mr-2"></i>
+                                <span>1+ year of CNC machine operating experience</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="skills" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 section-fade">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Skills & Expertise</h2>
+                <p class="text-xl text-gray-600">Technical and professional competencies</p>
+            </div>
+            <div class="grid lg:grid-cols-2 gap-16">
+                <div class="section-fade">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-8">Technical Skills</h3>
+                    <div class="space-y-6">
+                        <div class="skill-item">
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-700 font-medium">Java Programming</span>
+                                <span class="text-gray-500">85%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="skill-bar bg-primary h-3 rounded-full" data-width="85%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-700 font-medium">Git & GitHub</span>
+                                <span class="text-gray-500">80%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="skill-bar bg-secondary h-3 rounded-full" data-width="80%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-700 font-medium">Figma Basics</span>
+                                <span class="text-gray-500">70%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="skill-bar bg-green-500 h-3 rounded-full" data-width="70%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-700 font-medium">HTML Basics</span>
+                                <span class="text-gray-500">75%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="skill-bar bg-orange-500 h-3 rounded-full" data-width="75%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-700 font-medium">CSS Basics</span>
+                                <span class="text-gray-500">70%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="skill-bar bg-blue-500 h-3 rounded-full" data-width="70%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-700 font-medium">Photoshop</span>
+                                <span class="text-gray-500">65%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="skill-bar bg-purple-500 h-3 rounded-full" data-width="65%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-700 font-medium">Excel</span>
+                                <span class="text-gray-500">80%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="skill-bar bg-green-600 h-3 rounded-full" data-width="80%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="section-fade">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-8">Soft Skills & Languages</h3>
+                    <div class="grid grid-cols-2 gap-6 mb-12">
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 text-center">
+                            <i
+                                class="ri-lightbulb-line w-12 h-12 flex items-center justify-center text-primary text-3xl mx-auto mb-4"></i>
+                            <h4 class="font-semibold text-gray-900">Critical Thinking</h4>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 text-center">
+                            <i
+                                class="ri-team-line w-12 h-12 flex items-center justify-center text-secondary text-3xl mx-auto mb-4"></i>
+                            <h4 class="font-semibold text-gray-900">Teamwork</h4>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 text-center">
+                            <i
+                                class="ri-time-line w-12 h-12 flex items-center justify-center text-green-500 text-3xl mx-auto mb-4"></i>
+                            <h4 class="font-semibold text-gray-900">Time Management</h4>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 text-center">
+                            <i
+                                class="ri-user-star-line w-12 h-12 flex items-center justify-center text-orange-500 text-3xl mx-auto mb-4"></i>
+                            <h4 class="font-semibold text-gray-900">Leadership</h4>
+                        </div>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-6">Languages</h4>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700 font-medium">English</span>
+                            <span class="text-gray-500">Read/Write/Speak</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700 font-medium">Tamil</span>
+                            <span class="text-gray-500">Read/Write/Speak</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700 font-medium">Telugu</span>
+                            <span class="text-gray-500">Speak</span>
+                        </div>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-6 mt-8">Hobbies</h4>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-medium">
+                            <i class="ri-music-line mr-2"></i>Listening to Music
+                        </span>
+                        <span class="bg-secondary/10 text-secondary px-4 py-2 rounded-full text-sm font-medium">
+                            <i class="ri-game-line mr-2"></i>Cricket
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="projects" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 section-fade">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Featured Projects</h2>
+                <p class="text-xl text-gray-600">Innovative solutions and engineering achievements</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div
+                    class="project-card bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 section-fade">
+                    <div class="h-48 bg-cover bg-center"
+                        style="background-image: url('https://readdy.ai/api/search-image?query=eccentric%20punching%20machine%20industrial%20equipment%20with%20precise%20mechanical%20components%2C%20metal%20fabrication%20machinery%20in%20modern%20manufacturing%20facility%2C%20high-tech%20engineering%20equipment%20with%20clean%20professional%20lighting&width=400&height=300&seq=proj001&orientation=landscape')">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-gray-900">Eccentric Punching Machine</h3>
+                            <span class="text-sm text-gray-500 font-medium">2022</span>
+                        </div>
+                        <p class="text-gray-600 mb-4 text-sm leading-relaxed">
+                            An eccentric punching machine is a type of mechanical press, also called an eccentric press,
+                            used for punching holes in metal sheets. The main working mechanism is an eccentric shaft,
+                            allowing for precise and high-speed punching operations.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span
+                                class="bg-primary/10 text-primary px-3 py-1 rounded-full text-xs font-medium">Mechanical
+                                Design</span>
+                            <span
+                                class="bg-secondary/10 text-secondary px-3 py-1 rounded-full text-xs font-medium">Manufacturing</span>
+                            <span
+                                class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-medium">Precision
+                                Engineering</span>
+                        </div>
+                        <div class="flex space-x-3">
+                            <button
+                                class="flex-1 bg-primary text-white px-4 py-2 !rounded-button hover:bg-blue-700 transition-colors text-sm whitespace-nowrap">
+                                <i class="ri-eye-line mr-2"></i>View Details
+                            </button>
+                            <button
+                                class="w-10 h-10 flex items-center justify-center border border-gray-300 !rounded-button hover:border-primary hover:text-primary transition-colors">
+                                <i class="ri-github-line"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="project-card bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 section-fade">
+                    <div class="h-48 bg-cover bg-center"
+                        style="background-image: url('https://readdy.ai/api/search-image?query=alcohol%20detection%20system%20with%20engine%20locking%20technology%2C%20automotive%20safety%20device%20with%20sensors%20and%20electronic%20components%2C%20modern%20car%20security%20system%20with%20digital%20display%20and%20warning%20lights&width=400&height=300&seq=proj002&orientation=landscape')">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-gray-900">Liquor Detecting Alert System</h3>
+                            <span class="text-sm text-gray-500 font-medium">2024</span>
+                        </div>
+                        <p class="text-gray-600 mb-4 text-sm leading-relaxed">
+                            An alcohol detecting alert with engine locking system is a safety feature that prevents
+                            a driver from starting a vehicle if their blood alcohol content (BAC) is too high,
+                            enhancing road safety significantly.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span
+                                class="bg-primary/10 text-primary px-3 py-1 rounded-full text-xs font-medium">IoT</span>
+                            <span
+                                class="bg-secondary/10 text-secondary px-3 py-1 rounded-full text-xs font-medium">Safety
+                                Systems</span>
+                            <span
+                                class="bg-orange-100 text-orange-700 px-3 py-1 rounded-full text-xs font-medium">Electronics</span>
+                        </div>
+                        <div class="flex space-x-3">
+                            <button
+                                class="flex-1 bg-primary text-white px-4 py-2 !rounded-button hover:bg-blue-700 transition-colors text-sm whitespace-nowrap">
+                                <i class="ri-eye-line mr-2"></i>View Details
+                            </button>
+                            <button
+                                class="w-10 h-10 flex items-center justify-center border border-gray-300 !rounded-button hover:border-primary hover:text-primary transition-colors">
+                                <i class="ri-github-line"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="project-card bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 section-fade">
+                    <div class="h-48 bg-cover bg-center"
+                        style="background-image: url('https://readdy.ai/api/search-image?query=voice%20control%20bot%20artificial%20intelligence%20system%20with%20microphone%20and%20speakers%2C%20modern%20AI%20assistant%20device%20with%20sleek%20design%2C%20smart%20home%20automation%20technology%20with%20voice%20recognition%20interface&width=400&height=300&seq=proj003&orientation=landscape')">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-gray-900">Voice Control Bot</h3>
+                            <span class="text-sm text-gray-500 font-medium">2025</span>
+                        </div>
+                        <p class="text-gray-600 mb-4 text-sm leading-relaxed">
+                            A voice control bot is a software program, powered by artificial intelligence (AI),
+                            that allows users to interact with a system or device using spoken commands,
+                            enabling hands-free operation and enhanced user experience.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span
+                                class="bg-primary/10 text-primary px-3 py-1 rounded-full text-xs font-medium">AI</span>
+                            <span
+                                class="bg-secondary/10 text-secondary px-3 py-1 rounded-full text-xs font-medium">Voice
+                                Recognition</span>
+                            <span
+                                class="bg-purple-100 text-purple-700 px-3 py-1 rounded-full text-xs font-medium">Machine
+                                Learning</span>
+                        </div>
+                        <div class="flex space-x-3">
+                            <button
+                                class="flex-1 bg-primary text-white px-4 py-2 !rounded-button hover:bg-blue-700 transition-colors text-sm whitespace-nowrap">
+                                <i class="ri-eye-line mr-2"></i>View Details
+                            </button>
+                            <button
+                                class="w-10 h-10 flex items-center justify-center border border-gray-300 !rounded-button hover:border-primary hover:text-primary transition-colors">
+                                <i class="ri-github-line"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="contact" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 section-fade">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Get In Touch</h2>
+                <p class="text-xl text-gray-600">Let's discuss opportunities and collaborations</p>
+            </div>
+            <div class="grid lg:grid-cols-2 gap-16">
+                <div class="section-fade">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-8">Contact Information</h3>
+                    <div class="space-y-6 mb-8">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-4">
+                                <i class="ri-phone-line w-6 h-6 flex items-center justify-center text-primary"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-600 text-sm">Phone</p>
+                                <p class="text-gray-900 font-medium">6379641502</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-4">
+                                <i class="ri-mail-line w-6 h-6 flex items-center justify-center text-primary"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-600 text-sm">Email</p>
+                                <p class="text-gray-900 font-medium">dkkarthi51@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-4">
+                                <i class="ri-map-pin-line w-6 h-6 flex items-center justify-center text-primary"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-600 text-sm">Location</p>
+                                <p class="text-gray-900 font-medium">5/689, Indiranagar, Sathyamangalam</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex space-x-4">
+                        <a href="https://linkedin.com"
+                            class="w-12 h-12 flex items-center justify-center bg-primary text-white rounded-full hover:bg-blue-700 transition-colors">
+                            <i class="ri-linkedin-fill text-xl"></i>
+                        </a>
+                        <a href="https://github.com"
+                            class="w-12 h-12 flex items-center justify-center bg-gray-800 text-white rounded-full hover:bg-gray-700 transition-colors">
+                            <i class="ri-github-fill text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="section-fade">
+                    <form class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+                        <div class="grid md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2 text-sm">First Name</label>
+                                <input type="text"
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-colors text-sm"
+                                    placeholder="John">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2 text-sm">Last Name</label>
+                                <input type="text"
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-colors text-sm"
+                                    placeholder="Doe">
+                            </div>
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-gray-700 font-medium mb-2 text-sm">Email</label>
+                            <input type="email"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-colors text-sm"
+                                placeholder="john@example.com">
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-gray-700 font-medium mb-2 text-sm">Subject</label>
+                            <input type="text"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-colors text-sm"
+                                placeholder="Project Discussion">
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-gray-700 font-medium mb-2 text-sm">Message</label>
+                            <textarea rows="5"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-colors resize-none text-sm"
+                                placeholder="Tell me about your project..."></textarea>
+                        </div>
+                        <div class="flex items-center mb-6">
+                            <input type="checkbox" id="newsletter" class="custom-checkbox mr-3">
+                            <label for="newsletter" class="text-gray-600 text-sm">Subscribe to newsletter for
+                                updates</label>
+                        </div>
+                        <button type="submit"
+                            class="w-full bg-primary text-white py-3 px-6 !rounded-button hover:bg-blue-700 transition-colors font-medium whitespace-nowrap">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center">
+                <div class="text-2xl font-bold mb-4">KARTHICK M</div>
+                <p class="text-gray-400 mb-6">CNC Machine Operator & Engineer</p>
+                <div class="flex justify-center space-x-6 mb-8">
+                    <a href="#home" class="text-gray-400 hover:text-white transition-colors">Home</a>
+                    <a href="#about" class="text-gray-400 hover:text-white transition-colors">About</a>
+                    <a href="#experience" class="text-gray-400 hover:text-white transition-colors">Experience</a>
+                    <a href="#skills" class="text-gray-400 hover:text-white transition-colors">Skills</a>
+                    <a href="#projects" class="text-gray-400 hover:text-white transition-colors">Projects</a>
+                    <a href="#contact" class="text-gray-400 hover:text-white transition-colors">Contact</a>
+                </div>
+                <div class="flex justify-center space-x-4 mb-8">
+                    <a href="https://linkedin.com"
+                        class="w-10 h-10 flex items-center justify-center bg-gray-800 hover:bg-primary rounded-full transition-colors">
+                        <i class="ri-linkedin-fill"></i>
+                    </a>
+                    <a href="https://github.com"
+                        class="w-10 h-10 flex items-center justify-center bg-gray-800 hover:bg-primary rounded-full transition-colors">
+                        <i class="ri-github-fill"></i>
+                    </a>
+                </div>
+                <div class="border-t border-gray-800 pt-8">
+                    <p class="text-gray-400 text-sm">&copy; 2025 Karthick M. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <button id="back-to-top"
+        class="fixed bottom-6 right-6 w-12 h-12 bg-primary text-white rounded-full shadow-lg hover:bg-blue-700 transition-all transform translate-y-16 opacity-0">
+        <i class="ri-arrow-up-line"></i>
+    </button>
+    <button id="theme-toggle" class="text-xl">
+        <i class="ri-moon-line hidden"></i>
+        <i class="ri-sun-line"></i>
+    </button>
+
+    <script src="script.js"></script>
+    <script src="/js/theme-toggle.js" defer></script>
+
+</body>
+
+</html> --> -->
